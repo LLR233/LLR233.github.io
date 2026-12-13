@@ -1,11 +1,199 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <title>LLR233 的主页</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f6">
+<title>珞珈自习室 · LLR233</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f8f5;--ink:#1a3430;--text:#435651;--fade:#657974;--paper:white;--line:#e2e9e4;--main:#126a54;--tint:#e9f4ef;--cta:#11664f;--shade:0 4px 14px #1e503009;--rad:20px}
+body.dark{color-scheme:dark;--bg:#101f20;--ink:#eef8f5;--text:#d1e3dc;--fade:#a3bbb4;--paper:#1b302f;--line:#304845;--main:#89dcc0;--tint:#224740;--cta:#176b57;--shade:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;transition:background .18s,transform .18s,color .18s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+button:hover{color:var(--main)}button:active{transform:scale(.98)}
+button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #46ab9680;outline-offset:3px}
+button:disabled{cursor:default;opacity:.8}
+svg{display:block;flex-shrink:0}svg.i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.35}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1px}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:19px}p{color:var(--text)}small,.muted{color:var(--fade);font-size:13px}
+.wrap{width:min(1160px,91%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.row,.spread,nav,.logo,.caption,.actions,.bar{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.head{height:76px}.logo{font-size:21px;font-weight:750;letter-spacing:.3px;gap:11px;white-space:nowrap}.logo svg{width:37px}
+nav{gap:clamp(20px,3vw,42px);height:100%}nav button{height:100%;color:var(--fade);position:relative;font-weight:550;white-space:nowrap}nav button.active{color:var(--main);font-weight:700}nav button.active:after{content:"";position:absolute;left:4%;bottom:0;width:92%;height:3px;border-radius:4px;background:var(--main)}
+.actions{gap:14px}.icon{width:36px;height:36px;font-size:18px;border-radius:50%}.icon:hover{background:var(--tint)}.avatar{overflow:hidden;background:#fbe2af;border-radius:50%;width:38px;height:38px}.avatar svg{width:100%}.clock{font-variant-numeric:tabular-nums;border-radius:30px;background:var(--tint);color:var(--main);padding:6px 14px;font-size:14px;font-weight:650}
+main{padding-top:29px;padding-bottom:40px;min-height:75vh}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#e3f2e5;border-radius:24px;padding:34px 40px;color:#163f36}
+.land{position:absolute;right:0;top:0;width:100%;height:100%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e6f3e8 0%,#e6f3e8f2 23%,#e6f3e89c 40%,transparent 64%);z-index:-1}
+.hero .caption{font-size:14px;font-weight:550;color:#457060;gap:8px}.hero h1{margin:12px 0 6px;display:flex;align-items:center;gap:10px}.hero p{color:#466657;font-size:15px}
+.hero .primary{margin-top:24px}.primary,.light,.ghost{font-weight:600;padding:11px 21px;border-radius:12px;gap:9px}.primary{background:var(--cta);color:#fff;box-shadow:0 3px 7px #17523c14}.primary:hover{background:#07513f;color:#fff;transform:translateY(-1px)}.light{color:var(--main);background:var(--tint)}.ghost{border:1px solid var(--line);background:var(--paper)}.place{position:absolute;right:19px;bottom:13px;font-size:11px;letter-spacing:2px;color:#fff;display:flex;align-items:center;gap:5px;text-shadow:0 1px 3px #183d33}
+.dark .hero{background:#223d3f;color:#eafff3}.dark .land{filter:brightness(.64) saturate(.76) hue-rotate(26deg)}.dark .hero:after{background:linear-gradient(90deg,#213f3f 8%,#213f3fe8 29%,transparent 65%)}.dark .hero p,.dark .hero .caption{color:#c5ded6}
+.section{margin:30px 0 16px}.more{color:var(--fade);font-size:14px;gap:4px}.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box,.course{border:1px solid var(--line);border-radius:var(--rad);background:var(--paper);box-shadow:var(--shade)}
+.s0{--accent:#1b896b;--pale:#e4f5ec;--dark:#14825f}.s1{--accent:#8770ce;--pale:#efebfc;--dark:#7457bf}.s2{--accent:#df8c33;--pale:#fff0dc;--dark:#b36119}
+.course{display:block;text-align:left;position:relative;isolation:isolate;overflow:hidden;padding:23px 23px 18px;width:100%;min-width:0}.course:before{content:"";inset:0;position:absolute;z-index:-2;background:radial-gradient(ellipse at 95% 0%,var(--pale),transparent 65%);opacity:.75}.course:hover,.course:focus-visible{transform:translateY(-4px);box-shadow:0 9px 23px #16443c12;color:var(--ink);border-color:var(--accent)}.course .art{position:absolute;top:5px;right:1%;width:37%;z-index:-1;max-width:141px}
+.dark .course:before{opacity:.12}.tag,.tagicon{font-weight:650;font-size:12px;letter-spacing:.3px;color:var(--dark);background:var(--pale);padding:4px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}.course h3{font-size:clamp(17px,1.6vw,21px);margin:15px 0 5px}.topic{font-size:14px;color:var(--fade)}.progress{background:var(--line);border-radius:6px;overflow:hidden;height:6px;margin:8px 0 0}.progress b{height:100%;display:block;border-radius:6px;background:var(--accent,var(--main))}.stat{margin-top:24px;font-size:13px;color:var(--fade)}.stat strong{color:var(--ink);font-weight:650}.course .arrow{color:var(--fade);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(310px,1fr);gap:20px;margin-top:24px}.box{padding:23px 25px}.box h2{font-size:19px}.goal{font-size:13px;color:var(--fade);font-weight:500}.goal strong{font-size:15px;color:var(--main)}.task{border-bottom:1px solid var(--line);padding:14px 0;gap:13px}.task:last-child{border-bottom:0;padding-bottom:0}.task:first-child{margin-top:5px}.check{width:20px;height:20px;flex-shrink:0;border-radius:6px;border:1.5px solid #acbdb7}.check:hover{border-color:var(--main)}.checked{background:var(--cta);border-color:var(--cta);color:white!important}.taskname{flex:1;justify-content:flex-start;text-align:left;line-height:1.5;font-weight:550}.done .taskname{text-decoration:line-through;color:var(--fade)}.tiny{font-size:13px;color:var(--fade);white-space:nowrap;gap:6px}.tagicon{padding:7px;border-radius:10px;font-size:15px}.tagicon.s3{color:#537294;background:#e6f0fc}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{color:var(--fade);border:1px solid var(--line);font-size:14px;padding:6px 14px;border-radius:22px}.tabs .selected{color:var(--main);background:var(--tint);border-color:transparent}
+.focusBox{display:flex;flex-direction:column;justify-content:space-between}.focusBox .num{font-size:clamp(40px,4vw,54px);line-height:1.25;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:1px;text-align:center}.focusBox .tabs{justify-content:center;margin:18px 0 8px}.focusBox .tabs button{padding:4px 13px;font-size:13px}.middle{text-align:center;justify-content:center}.focusBox .row{margin-top:16px}.focusBox .primary{padding:9px 24px}.focusBox .icon{border:1px solid var(--line);border-radius:12px;height:42px;width:44px}
+footer{font-size:12px;text-align:center;color:var(--fade);padding:0 0 26px;letter-spacing:.3px}
+dialog{width:min(440px,92vw);background:var(--paper);color:var(--ink);padding:25px;border:0;border-radius:22px;box-shadow:0 10px 120px #0c241e44}dialog::backdrop{background:#0e282963;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}
+input,textarea,select{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;min-width:0}textarea{resize:vertical;min-height:180px;line-height:1.9}
+label{display:block;margin:18px 0 8px;font-weight:600}.stack{display:grid;gap:15px}.crumb{margin:0 0 18px;color:var(--fade)}.library h2{margin:6px 0 12px}.chapter{width:100%;padding:16px 0;border-bottom:1px solid var(--line);gap:12px;text-align:left}.chapter:last-child{border:0;padding-bottom:0}.chapter span:nth-child(2){flex:1}.number{font-size:13px;font-weight:700;color:var(--fade);font-variant-numeric:tabular-nums}
+.reading{max-width:820px;margin:auto}.reading h1{font-size:29px;margin:14px 0 16px}.reading h3{margin:21px 0 8px}.reading p{line-height:1.95;font-size:16px;white-space:pre-line}.example{background:var(--tint);padding:16px 20px;border-radius:14px;margin-top:15px;white-space:pre-line}.option{padding:13px 16px;text-align:left;justify-content:flex-start;border:1px solid var(--line);border-radius:12px;line-height:1.6;gap:12px}.option:hover{background:var(--tint)}.option.good{background:#def7e9;color:#135f44;border-color:#71c59e;opacity:1}.option.bad{background:#ffeae4;color:#a13724;border-color:#e4a394;opacity:1}.quiz{scroll-margin:20px}.quiz h3{margin:6px 0}.empty{padding:50px 20px;text-align:center}.empty .i{margin:0 auto 14px;color:var(--main);width:34px;height:34px}.empty p{margin:10px auto 22px}.note{cursor:pointer;display:block;width:100%;text-align:left}.note p{margin:12px 0 0;white-space:pre-line;overflow-wrap:anywhere}.end{justify-content:flex-end}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#143a33;color:white;border-radius:12px;padding:10px 17px;z-index:20;pointer-events:none;font-size:14px;max-width:90vw;width:max-content}
+@media(max-width:1050px){.head{height:69px}.wrap{width:94%}.logo{font-size:18px;gap:6px}.actions{gap:7px}nav{gap:20px}nav button{font-size:14px;gap:5px}.courses,.grid{gap:14px}.course{padding:18px 16px}.course h3{font-size:17px}.course .art{width:34%}.topic{font-size:13px}.hero{padding:32px}.grid{grid-template-columns:1.65fr 1fr}.box{padding:20px}.hero:after{background:linear-gradient(90deg,#e6f3e8 0%,#e6f3e8ee 29%,transparent 74%)}}
+@media(max-width:820px){.wrap{width:92%}.head{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}nav{order:3;width:100%;height:50px;justify-content:space-between;margin-top:4px;gap:0}.grid{grid-template-columns:1fr}.courses{grid-template-columns:1fr}.course{padding:20px}.course .art{width:132px;right:4%}.course h3{font-size:20px;margin:10px 0 3px}.stat{margin-top:15px}.hero{padding:26px}.section{margin:23px 0 14px}main{padding-top:18px}.hero p{max-width:58%}.land{width:120%}.hero:after{background:linear-gradient(90deg,#e6f3e8 0%,#e6f3e8df 36%,transparent 83%)}.reading h1{font-size:24px}}
+@media(max-width:560px){.actions{gap:5px}.logo svg{width:30px}.logo{font-size:17px}.clock{font-size:13px;padding:5px 9px}.avatar{width:32px;height:32px}nav button{font-size:13px;gap:4px}nav .i{display:none}.hero{padding:21px;height:287px;border-radius:20px}.land{height:77%;width:162%;bottom:0;top:auto;right:-5%}.hero:after,.dark .hero:after{background:linear-gradient(180deg,#e6f3e8 0%,#e6f3e8 23%,transparent 66%),linear-gradient(90deg,#e6f3e8dc,transparent 72%)}.dark .hero:after{background:linear-gradient(180deg,#213f3f 23%,transparent 73%),linear-gradient(90deg,#213f3fde,transparent 66%)}.hero .caption{font-size:12px}.hero p{max-width:92%;font-size:13px}.hero h1{font-size:26px;margin:9px 0 3px}.hero .primary{font-size:13px;padding:8px 13px;margin-top:16px}.place{font-size:10px}.box{padding:17px}.task{gap:8px}.taskname{font-size:14px}.task .tagicon{padding:5px;font-size:13px}.task .tiny .i{display:none}.tiny{font-size:12px}.course .art{width:108px;right:2%}h2{font-size:20px}.tabs button{padding:6px 10px;font-size:13px}.reading p{font-size:15px}.primary,.ghost,.light{padding:10px 14px}.row.flow{flex-wrap:wrap}.reading .box{padding:18px}.grid{margin-top:16px}.section{margin-top:20px}}
+</style>
 </head>
-<body style="background-color: #e6f2ff; text-align: center; padding-top: 100px; font-family: sans-serif;">
-    <h1 style="color: #333;">你好，世界！</h1>
-    <p style="color: #666; font-size: 20px;">这是 LLR233 的第一个 GitHub Pages 网站。</p>
-    <p>🎉 恭喜你，网站搭建成功啦！</p>
+<body>
+<header><div class="wrap spread head"><button class="logo" onclick="go('home')" aria-label="珞珈自习室首页"><svg viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#146953"/><path d="M8 14q7 0 13 4v16Q16 30 8 30zm28 0q-7 0-13 4v16q5-4 13-4" fill="#fff"/><path d="M22 4q0 8 7 8-7 0-7 7 0-7-7-7 7 0 7-8" fill="#ffdc82"/></svg>珞珈自习室</button><nav id="nav"></nav><div class="actions" id="actions"></div></div></header>
+<main class="wrap" id="view"></main>
+<footer>LLR233 · 珞珈自习室　/　学习数据仅保存在当前浏览器</footer>
+<dialog id="popup"></dialog><div class="toast" id="toast" hidden role="status"></div>
+<script>
+'use strict';
+const paths={
+home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',wrong:'M5 3h14v18H5z M3 7h4 M3 12h4 M3 17h4 M10 10l5 5m0-5-5 5',note:'M13 4H4v16h16v-9M10 14l4-1 8-8-3-3-8 8z',play:'M6 4v16l13-8z',pause:'M7 5v14M17 5v14',arrow:'M4 12h16m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',reset:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',close:'m6 6 12 12M6 18 18 6',moon:'M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',timer:'M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 14l3-4M9 2h6m-3 0v3m6 2 2-2',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',tick:'m5 12 5 5 9-10',chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',graph:'M5 16 11 6m3 0 5 10M7 19h10 M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M21 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',chart:'M4 19V9m6 10V4m6 15v-7m5 7H2',plus:'M4 12h16m-8-8v16',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5'};
+const icon=k=>`<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="${paths[k]}" ${k==='play'?'fill="currentColor"':''}/></svg>`;
+const cat=`<svg viewBox="0 0 44 44"><path d="M6 45q2-12 7-14h18q6 3 7 14" fill="#277462"/><path d="M7 19 8 6l10 7h8L36 6l1 13q8 17-15 17T7 19" fill="#fff6db" stroke="#503e32" stroke-width="1.6"/><path d="M9 9 8 19l12-6M35 9l-9 4 10 7" fill="#e9a047"/><g fill="#403d36"><ellipse cx="15" cy="22" rx="1.6" ry="2.4"/><ellipse cx="29" cy="22" rx="1.6" ry="2.4"/><path d="M20 24h4l-2 3"/></g><path d="M18 27q2 3 4 0 2 3 4 0M5 25h7m20 0h7" stroke="#503e32" fill="none"/></svg>`;
+
+
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function landscape(){
+let seed=77;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const bushes=(x,y,n,w,h,c)=>many(n,i=>`<ellipse cx="${x+rand()*w|0}" cy="${y+rand()*h|0}" rx="${4+rand()*13|0}" ry="${5+rand()*12|0}" fill="${c[i%c.length]}"/>`);
+function roof(x,y,w,h){return `<g transform="translate(${x} ${y}) scale(${w/200} ${h/44})"><path d="M0 31Q30 35 62 5L138 5Q170 35 200 31L188 40H12Z" fill="#297569"/><path d="M0 30Q35 34 62 4L138 4Q170 34 200 30M54 0Q55 5 63 5H137Q145 5 146 0" stroke="#154c46" stroke-width="3" fill="none"/>${many(19,i=>`<path d="M${64+4*i} 7l${(i-9)*4.6} 27" stroke="#529681" stroke-width="1.5"/>`)}<path d="M0 31Q25 38 100 37T200 31L190 39H10" fill="#164e48"/><path d="M12 40H188V44H12" fill="#d9965f"/></g>`}
+const wall=(x,y,w,h,n)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" fill="#f8e7bf"/><path d="M0 0h${w}v7H0" fill="#dbc49a"/>${many(n,i=>`<rect x="${(i+.2)*w/n}" y="6" width="${w/n*.60}" height="${h-9}" fill="#295955"/><path d="M${(i+.5)*w/n} 6v${h-9}" stroke="#c99d71"/>`)}<path d="M-3 ${h}h${w+6}" stroke="#fff0d2" stroke-width="5"/></g>`;
+const pine=(x,y,h,c)=>`<path transform="translate(${x},${y}) scale(${h/100})" d="M0 0l-12 37 5-3-13 32 7-4-13 30 24-3v11h4V89l24 3-13-30 7 4-13-32 5 3z" fill="${c}"/>`;
+const sakura=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 67l-2-39-26-24m27 36L20 7M0 25 4 0" fill="none" stroke="#674f49" stroke-width="4"/>${bushes(-27,-12,28,61,35,['#d97d70','#f19a87','#f6afa0'])}${bushes(-29,-23,23,54,30,['#ffd1bb','#ffdfcb','#ffb6aa'])}</g>`;
+return `<svg class="land" aria-hidden="true" viewBox="0 0 1160 264" preserveAspectRatio="xMaxYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9dcd6"/><stop offset=".65" stop-color="#f7f4d6"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#cae7d7"/><stop offset="1" stop-color="#6bb8ab"/></linearGradient><linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#5ca591"/><stop offset="1" stop-color="#155548"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1160v264H0z"/><circle cx="741" cy="77" r="47" fill="#fffae0" opacity=".32"/><circle cx="741" cy="77" r="35" fill="#fff2b6"/>
+<path d="M402 72q24-5 41-4 13-23 44-14 26-38 66-11 20 0 30 15 30-3 57 14zm390-22q20-8 37-7 18-16 39-10 20-21 56-7 11 6 21 13 25-2 48 11zM617 97q26-5 34-15 29-6 41 4 24-1 33 11z" fill="#fffef0" opacity=".78"/>
+<path d="M0 154 477 80Q516 58 563 94L656 136Q679 128 712 104T784 91Q821 58 858 68L922 98 975 91 1120 47 1160 59V201H0" fill="#a7d2b9"/>
+<path d="M0 170 459 100Q517 92 563 121L621 150Q681 139 727 129L807 95Q857 88 896 125L1160 40V187H0" fill="#83bca8"/>
+<path d="M320 167Q495 111 589 159T817 142L956 172 1160 93V191H320" fill="#63a393"/>
+<path d="M0 181H1160V264H0z" fill="url(#lake)"/>
+${many(66,i=>`<rect x="${395+rand()*510|0}" y="${183+rand()*81|0}" width="${5+rand()*49|0}" height="${rand()*1.7+.5}" rx="1" fill="${i%3?'#f6f7d9':'#519e90'}" opacity=".56"/>`)}
+${many(4,i=>`<path d="M${608+i*23} ${58-[0,18,6,-11][i]}q6-2 10 4 1-7 10-9" stroke="#346b62" stroke-width="1.9" fill="none" stroke-linecap="round"/>`)}
+<g transform="translate(598 165)" fill="#fcf2ce" stroke="#e5d6ae"><path fill-rule="evenodd" d="M0 15Q95-7 190 15V21H0Z ${many(7,i=>`M${i*26+6} 21q10-${i===3?26:18} 20 0Z`)}"/><path d="M0 10Q95-12 190 10" fill="none" stroke="#fcf3d8" stroke-width="3"/>${many(18,i=>`<path d="M${i*11} ${10-11*Math.sin(Math.PI*i/17)}v7" stroke="#fff5d4" stroke-width="2"/>`)}</g>
+${bushes(782,129,65,400,47,['#4a9079','#5d9c77','#77aa77'])}
+${many(14,i=>pine(778+i*29,95+rand()*25,65+rand()*34,['#317766','#51936f'][i%2]))}
+<g>${wall(820,144,262,42,24)}${roof(793,111,316,35)}${wall(889,93,121,85,9)}${roof(864,57,171,39)}${wall(906,49,87,18,7)}${roof(886,19,127,33)}
+<path d="M949 16v8m-9-2q10-3 19 0" stroke="#155647" stroke-width="3"/>
+<path d="M877 119h145v8H877z" fill="#eccca1"/>${roof(868,92,163,33)}${wall(893,125,113,58,7)}<rect x="928" y="125" width="43" height="14" fill="#2e6155"/><path d="M938 132h23" stroke="#edc077" stroke-width="3" stroke-dasharray="4 4"/>${many(5,i=>`<path d="M${899+i*25} 130v54" stroke="#fbecc8" stroke-width="6"/>`)}<path d="M889 185h125" stroke="#f9e9c5" stroke-width="8"/></g>
+<path d="M760 188Q886 174 970 183T1160 146V264H1040Q910 207 828 206L747 195Z" fill="url(#hill)"/>
+${bushes(763,168,72,160,25,['#376e55','#327d60','#6da675','#438966'])}
+${bushes(978,165,94,204,37,['#447c58','#549565','#77ac76','#275f53'])}
+${pine(854,93,99,'#236c58')}${pine(874,118,75,'#18564c')}${pine(1040,88,111,'#256457')}${pine(1066,73,133,'#1b584c')}${sakura(811,152,.74)}${sakura(1004,167,.64)}${sakura(1097,141,1.25)}
+<path d="M911 183h69l26 25-91 5z" fill="#e9d9b8"/>${many(7,i=>`<path d="M${911+i} ${185+i*4}h${71+i*2}" stroke="#b49876" stroke-width="1.5"/>`)}
+<path d="M791 264Q952 203 1160 185V264Z" fill="#235f51"/>${bushes(912,215,110,248,66,['#23644f','#185143','#4b8764','#377659'])}
+<path d="M1168-7Q1150 58 1082 76m48-19-25 38M1166 4q-48 21-99 14" fill="none" stroke="#6d5147" stroke-width="7"/>
+${bushes(1078,-14,74,110,77,['#ee968a','#ffb6a5','#f4aa9b'])}${bushes(1038,-14,58,134,51,['#ffd5c2','#ffe0cd','#ffbfaf'])}${bushes(1122,25,36,57,57,['#ffd1b8','#feb09f','#ffcdaf'])}
+${many(22,i=>`<ellipse transform="translate(${997+rand()*144} ${30+rand()*115}) rotate(${rand()*160})" rx="3.9" ry="1.9" fill="#ffe1d0"/>`)}
+<path d="M356 264q48-68 120-55 87-3 160 55" fill="#448a72"/>${bushes(443,225,48,156,45,['#267262','#558f61','#6c9b64'])}
+<g transform="translate(687 192)"><path d="M-11 9h23l-6 4H-7Z" fill="#366659"/><path d="M0-16V7h-10Zm2 4V7h8Z" fill="#fff9de"/></g></svg>`}
+function art(i){
+const a=['#1c9877','#8163cb','#e68b32'][i],b=['#a8e7c7','#d2bbff','#ffca79'][i],d=['#116452','#65419f','#c06424'][i];
+let inner;
+if(!i)inner=`<g stroke-linejoin="round">${many(6,j=>`<path d="M${23+j*7} ${48-j*3.5}l-10-5M${68+j*7} ${26+j*3.5}l10-5M${23+j*7} ${57+j*3.5}l-10 5M${69+j*7} ${79-j*3.5}l10 5" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`)}<path d="M19 46v13l46 24 46-24V46" fill="${d}"/><path d="M65 70v13l46-24V46" fill="${a}"/><path d="M19 46 65 22 111 46 65 70Z" fill="url(#obj0)" stroke="${a}"/><path d="M36 44v6l29 15 29-15v-6" fill="${d}"/><path d="M36 44 65 29 94 44 65 59Z" fill="${a}" stroke="#c4f9de"/><text x="65" y="49" transform="rotate(-26 65 45) skewX(0)" text-anchor="middle" font-family="Arial" font-size="12" fill="#f4fff9" font-weight="bold">CPU</text></g>`;
+if(i===1){let pts=[[22,59],[46,24],[96,28],[109,64],[65,85],[64,50]];inner=`<g stroke="${a}" stroke-width="2" stroke-linejoin="round"><path d="M22 59 46 24 96 28 109 64 65 85Z" fill="${b}" fill-opacity=".38"/><path d="M46 24 65 85 96 28 22 59 109 64 46 24 64 50 65 85" fill="none" opacity=".8"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="url(#orb1)" stroke-width="1"/>`).join('')}</g>`}
+if(i===2)inner=`<g fill="none" stroke="${d}" stroke-width="1.6"><path d="M14 80h107M22 88V20m-4 6 4-6 4 6m89 50 6 4-6 4"/><path d="M23 77C51 77 48 26 70 26S88 77 116 77V79H23Z" fill="url(#obj2)" stroke="none"/>${many(13,j=>`<path d="M${28+j*7} 79v-${3+49*Math.exp(-(((j-6)/3.2)**2))}" stroke="white" opacity=".64"/>`)}<path d="M23 77C51 77 48 26 70 26S88 77 116 77" stroke="${a}" stroke-width="3"/><path d="M70 26v61" stroke-dasharray="3 3"/><circle cx="70" cy="26" r="4" fill="#fff7d4"/></g>`;
+return `<svg class="art" viewBox="0 0 130 110" aria-hidden="true"><defs><linearGradient id="obj${i}" x2=".5" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="orb${i}" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></radialGradient></defs><ellipse cx="65" cy="87" rx="37" ry="5" fill="${a}" opacity=".09"/><g fill="${a}"><path d="M24 18q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6M104 8q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8"/><circle cx="116" cy="41" r="2"/><circle cx="43" cy="12" r="2"/></g>${inner}</svg>`}
+
+
+const courses=[
+['计算机组成原理','计组','chip',80,'输入输出系统',[
+['查询与中断','按下 W 键后，CPU 怎么知道？','键盘接口有两个小格子。状态寄存器里的 1 表示数据就绪，数据寄存器里才是按键编码。\n查询时 CPU 反复读状态，直到就绪才取数据。中断方式下，设备就绪后发出请求，CPU 在允许响应时保存返回位置，转去执行服务程序。','如果连续读到 0、0、1，再读到编码 87，那么 CPU 检查了 3 次状态，取了 1 次数据。\n没有等待时，CPU 可以继续算 dp 数组。','中断服务程序从接口取出按键编码，写入内存。这一步由谁执行？',['键盘自己','CPU','DMA 控制器'],1,'接口发出通知，CPU 执行中断服务程序中的搬运指令。中断省下了反复查询的时间。'],
+['DMA 数据传送','先找出谁在搬数据','读取一大块文件时，CPU 先设置内存起始地址、方向与数据长度。DMA 控制器取得总线使用权，负责传送数据和更新计数，完成后通常发出中断。','一次读入 4096 字节，每次传 4 字节，需要 1024 次传送。一次服务可以处理多个字，因此搬运次数不等于中断次数。','CPU 设好地址和长度，控制器传完整块后发出一次中断。属于哪种传送？',['程序中断传送','无条件传送','DMA 传送'],2,'判断依据是传送期间由控制器负责搬运。最后一次中断用来报告完成。'],
+['共享总线','DMA 用了多久，CPU 就要等多久吗？','CPU 暂停方式下，DMA 连续占用总线搬运整块。周期挪用按需借用一个总线周期，传完就还。交替访问则预先安排各自的时隙。','CPU 原本在第 2、5 周期访存，DMA 使用第 1、2、4、6 周期。第 2 周期发生冲突，CPU 延到第 3 周期，另一次如期完成。每周期 100 ns，CPU 只等了 100 ns。','每周期 80 ns，DMA 使用第 1、3、5、7 周期，CPU 原计划在第 1、4、7 周期访存。冲突时 CPU 顺延一个周期，共等多久？',['160 ns','320 ns','240 ns'],0,'只有第 1、7 周期冲突。CPU 实际在第 2、4、8 周期访存，等待 2 × 80 = 160 ns。']]],
+['离散数学','离散','graph',90,'群论与置换',[
+['置换与共轭','按从右到左的顺序追踪每个数字','循环 (123) 表示 1 到 2，2 到 3，3 回到 1。没写进循环的数字不动。计算 στ 时，先应用 τ，再应用 σ。\n若式子形如 σ(a b)σ⁻¹，就把中间每个数字 i 替换为 σ(i)，先后顺序保持不变。','(123)(12)(132) 中，最右边是最左边的逆。把 1 换成 2，把 2 换成 3，就得到 (23)。','计算 (1234)(132)(1432)。提示，左边的置换把 1、3、2 分别送到哪里？',['(234)','(243)','(142)'],1,'1 → 2，3 → 4，2 → 3，按原来的位置排列就是 (243)。循环可以轮换起点，不能随意颠倒顺序。'],
+['正规子群','左右陪集何时相同？','设 H 是 G 的子群。若对每个 g ∈ G 都有 gH = Hg，就称 H 为正规子群，记作 H ◁ G。等价地，对任意 h ∈ H，都有 ghg⁻¹ ∈ H。\n这保证陪集相乘的结果与所选代表元无关，从而可以构造商群。','在 S₃ 中取 H = {e, (12)}。用 (123) 共轭 (12) 得 (23)，它跑到了 H 外面。找到一个反例，就足以说明 H 不正规。','在 S₃ 中，H = {e, (123), (132)}。下列哪条能直接证明 H 正规？',['H 含单位元','H 是有限群','H 在 S₃ 中的指数为 2'],2,'6 ÷ 3 = 2。若 g 不在 H，左陪集和右陪集都恰好是 H 的补集。若 g 在 H，两者都等于 H。'],
+['同态的核与像','先确认换代表元会不会改变结果','群同态保持运算。核包含所有映到单位元的输入，像包含所有能得到的输出。按核的陪集给输入分组，得到的商群与像同构。','把模 12 的 x 送到模 8 的 2x。把 x 换成 x + 12k，输出改变 24k，模 8 不变。核为 {0,4,8}，像为 {0,2,4,6}。','把模 36 的 x 送到模 24 的 4x。核有多少个元素？',['6 个','4 个','9 个'],0,'24 整除 4x 等价于 6 整除 x。0 到 35 中有 0、6、12、18、24、30 六个符合条件的数。']]],
+['概率论与数理统计','概统','chart',50,'条件概率与贝叶斯',[
+['条件概率','先看竖线右边，确定分母','P(A｜B) 表示已知 B 发生时 A 发生的概率。只要 P(B) > 0，就有 P(A｜B) = P(A∩B) / P(B)。\n等可能时可以直接数个数，分母只数符合已知条件的记录。','100 份提交中有 40 份使用 C++，50 份通过，30 份既用 C++ 又通过。已知使用 C++，通过率是 30/40 = 75%。','若已知该提交通过，使用 C++ 的概率是多少？',['30%','75%','60%'],2,'只看通过的 50 份，其中有 30 份使用 C++，所以答案是 30/50。'],
+['独立与互斥','知道一件事会不会改变另一件事的概率？','独立的判断式为 P(A∩B) = P(A)P(B)。互斥是 A 和 B 不能同时发生。两个概率均大于零的互斥事件一定不独立。','例如抛一枚均匀硬币，正面与反面不可能同时出现。已知正面后，反面出现的概率从 1/2 降为 0。','若 P(A) = 0.6，P(B) = 0.5，P(A∩B) = 0.3，那么 A、B 的关系是？',['独立且不互斥','互斥且不独立','既不独立也不互斥'],0,'0.6 × 0.5 = 0.3，满足独立性等式。交集概率大于零，所以两个事件可以同时发生。'],
+['全概率与贝叶斯','从结果反推来源','先把所有来源分成互斥且无遗漏的组。某组的占比乘以组内发生率，就是这条路径的概率。把所有路径相加得到总概率。\n已知结果求来源时，再用目标路径的概率除以这个总概率。','甲、乙、丙三厂分别生产 50%、30%、20% 的产品，次品率分别为 2%、3%、5%。按 1000 件折算，三个厂分别有 10、9、10 件次品。','随机抽到一件次品，来自丙厂的概率是多少？',['5%','10/29','1/100'],1,'在全部 29 件次品中，丙厂贡献了 10 件，所以概率为 10/29。5% 是已知来自丙厂时的次品率。']]]
+];
+const tasks=['输入输出系统 · 中断与 DMA','群论 · 置换与正规子群','条件概率与贝叶斯公式','三科错题复盘'];
+
+
+const $=id=>document.getElementById(id),view=$('view'),popup=$('popup');
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const key='luojia.study.v1';
+let saved={},persist=true;
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{persist=false}
+let state={name:'LLR233',dark:false,passed:[],wrong:[],days:{},notes:{},minutes:25,seconds:1500,due:0,focus:0,...saved};
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{persist=false}if(!persist)document.querySelector('footer').textContent='浏览器存储不可用，关闭页面前请复制笔记。'}
+function day(k=today()){return state.days[k]??={done:[],min:0}}
+let msgTimer;function tell(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+const links=[['home','学习总览'],['book','课程目录'],['wrong','错题本'],['note','学习笔记']];
+let page='home',subject=-1,unit=0,answer=null,retry=false,nowDay=today();
+function go(to,i=-1,j=0,isRetry=false){page=to;subject=i;unit=j;answer=null;retry=isRetry;render();window.scrollTo(0,0)}
+const label=i=>i===3?'复盘':courses[i][1];
+const numbers=[0,1,2,3],lesson=id=>courses[Math.floor(id/3)][5][id%3],pass=i=>state.passed.filter(id=>Math.floor(id/3)===i).length;
+function openNext(i){let j=courses[i][5].findIndex((u,n)=>!state.passed.includes(i*3+n));go('read',i,Math.max(j,0))}
+function next(){const i=numbers.find(n=>!day().done.includes(n));if(i==null)go('book');else startTask(i)}
+function startTask(i){if(i<3)openNext(i);else go('review')}
+function render(){
+document.body.classList.toggle('dark',state.dark);
+$('nav').innerHTML=links.map(([id,n])=>`<button class="${(page==='read'?'book':page==='review'?'wrong':page)===id?'active':''}" onclick="go('${id}')">${icon(id)}${n}${id==='wrong'&&state.wrong.length?' ('+state.wrong.length+')':''}</button>`).join('');
+$('actions').innerHTML=`<button class="clock" onclick="focusDialog()" aria-label="专注计时">${icon('timer')}<span data-clock></span></button><button class="icon" title="切换深浅主题" aria-label="切换深浅主题" onclick="theme()">${icon(state.dark?'sun':'moon')}</button><button class="avatar" onclick="profile()" title="个人设置" aria-label="个人设置">${cat}</button>`;
+view.innerHTML=({home,book,read:reading,wrong:wrongs,note:notes,review})[page]();
+tickDisplay();
+}
+function theme(){state.dark=!state.dark;save();document.body.classList.toggle('dark',state.dark);$('actions').children[1].innerHTML=icon(state.dark?'sun':'moon')}
+function home(){
+const d=new Date(),hr=d.getHours(),greet=hr<5?'夜深了':hr<12?'早上好':hr<14?'中午好':hr<18?'下午好':'晚上好',dt=day(),n=dt.done.length,start=numbers.find(i=>!dt.done.includes(i));
+return `<section class="hero">${landscape()}<div class="caption">${icon('cal')}${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日　星期${'日一二三四五六'[d.getDay()]}</div>
+<h1>${greet}，${esc(state.name)}</h1>
+<p>${n===4?'今天的 4 项任务都完成了，给自己留点休息时间。':n?'已完成 '+n+' 项任务，接下来'+(start===3?'复盘今天的错题。':'学习'+courses[start][0]+'。'):'今天计划学习 4 小时，从计算机组成原理开始。'}</p>
+<button class="primary" onclick="next()">${icon(n===4?'book':'play')}${n===4?'回顾课程':n||state.passed.length?'继续学习':'开始学习'}</button><span class="place">${icon('pin')}珞珈山</span></section>
+<div class="spread section"><h2>我的课程</h2><button class="more" onclick="go('book')">全部课程 ${icon('next')}</button></div>
+<div class="courses">${courses.map((c,i)=>`<button class="course s${i}" onclick="go('book',${i})">${art(i)}<span class="tag">${icon(c[2])} ${c[1]}</span><h3>${c[0]}</h3><div class="topic">${c[3]} 分钟 · ${c[4]}</div><div class="spread stat"><span>已掌握 <strong>${pass(i)} / 3</strong> 节</span><span class="row arrow">${Math.round(pass(i)*100/3)}% ${icon('arrow')}</span></div><div class="progress"><b style="width:${pass(i)*100/3}%"></b></div></button>`).join('')}</div>
+<div class="grid"><section class="box"><div class="spread"><h2>今日任务</h2><span class="goal">已完成 <strong>${n} / 4</strong></span></div><div>${tasks.map((t,i)=>`<div class="row task ${dt.done.includes(i)?'done':''}"><button class="check ${dt.done.includes(i)?'checked':''}" role="checkbox" aria-checked="${dt.done.includes(i)}" aria-label="标记${t}" onclick="toggleTask(${i})">${dt.done.includes(i)?icon('tick'):''}</button><span class="tagicon s${i}">${icon(courses[i]?.[2]||'note')}</span><button class="taskname" onclick="startTask(${i})">${t}</button><span class="row tiny">${icon('time')}${courses[i]?.[3]||20} 分钟</span></div>`).join('')}</div></section><section id="timerbox" class="box focusBox">${timerHTML()}</section></div>`}
+function toggleTask(i){let d=day();if(d.done.includes(i))d.done=d.done.filter(n=>n!==i);else d.done.push(i);save();render()}
+function tabs(){return `<div class="tabs">${[-1,0,1,2].map(i=>`<button class="${subject===i?'selected':''}" onclick="go('${page}',${i})">${i===-1?'全部':label(i)}</button>`).join('')}</div>`}
+function book(){return `<section class="library"><h2>课程目录</h2><p>每节课先看例题，再独立作答。答对后计入掌握进度。</p>${tabs()}<div class="stack">${courses.map((c,i)=>subject!==-1&&subject!==i?'':`<article class="box s${i}"><div class="spread"><h3 class="row"><span class="tagicon">${icon(c[2])}</span>${c[0]}</h3><small>${pass(i)} / 3 节</small></div>${c[5].map((u,j)=>`<button class="chapter" onclick="go('read',${i},${j})"><span class="number">0${j+1}</span><span>${u[0]}<br><small>${u[1]}</small></span>${state.passed.includes(i*3+j)?'<span class="tag">已掌握</span>':state.wrong.includes(i*3+j)?'<span class="tag">待复习</span>':''}${icon('next')}</button>`).join('')}</article>`).join('')}</div></section>`}
+function reading(){
+let i=subject,id=3*i+unit,u=lesson(id);
+return `<div class="reading stack s${i}"><div class="spread"><button class="more" onclick="go('${retry?'wrong':'book'}',${retry?-1:i})">${icon('prev')}${retry?'返回错题本':courses[i][0]}</button><button class="more" onclick="editNote(${id})">${icon('note')}${state.notes[id]?'查看笔记':'记笔记'}</button></div>${retry?'':`<article class="box"><span class="tag">第 ${unit+1} 节 · ${u[0]}</span><h1>${u[1]}</h1><p>${u[2]}</p><div class="example"><b>跟着算一遍</b><br>${u[3]}</div></article>`}
+<section class="box stack quiz" id="quiz">${quiz()}</section></div>`}
+function quiz(){let id=3*subject+unit,u=lesson(id),answered=answer!==null,ok=answer===u[6];
+return `<small>${retry?'错题重练 · '+u[0]:'随堂练习 · 单选'}</small><h3>${u[4]}</h3>${u[5].map((v,k)=>`<button class="option ${answered?(k===u[6]?'good':answer===k?'bad':''):''}" ${answered?'disabled':''} onclick="respond(${k})"><b>${'ABC'[k]}</b>${v}</button>`).join('')}${answered?`<div class="example" role="status"><b>${ok?'答对了，已掌握这一节':'正确答案是 '+ 'ABC'[u[6]]+' · 已收进错题本'}</b><br>${u[7]}</div><div class="spread"><button class="light" onclick="editNote(${id})">${icon('note')}记笔记</button><button class="primary" onclick="advance()">${!ok?'再试一次':retry?'回到错题本':unit===2?'完成本课':'下一节'} ${icon('arrow')}</button></div>`:''}`}
+function respond(k){if(answer!==null)return;answer=k;let id=3*subject+unit,ok=k===lesson(id)[6];
+state.wrong=state.wrong.filter(n=>n!==id);state.passed=state.passed.filter(n=>n!==id);state[ok?'passed':'wrong'].push(id);if(ok&&pass(subject)===3&&!day().done.includes(subject))day().done.push(subject);save();let y=window.scrollY;render();window.scrollTo(0,y);$('quiz').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function advance(){if(answer!==lesson(3*subject+unit)[6]){answer=null;$('quiz').innerHTML=quiz();return}if(retry)go('wrong');else if(unit===2)go('book',subject);else go('read',subject,unit+1)}
+function empty(sym,title,detail,to,txt){return `<div class="box empty">${icon(sym)}<h3>${title}</h3><p>${detail}</p><button class="primary" onclick="go('${to}')">${txt}${icon('arrow')}</button></div>`}
+function wrongs(){let list=state.wrong.filter(n=>subject===-1||Math.floor(n/3)===subject);return `<h2>错题本</h2>${tabs()}<div class="stack">${list.map(n=>`<button class="box note s${Math.floor(n/3)}" onclick="go('read',${Math.floor(n/3)},${n%3},true)"><div class="spread"><span class="tag">${label(Math.floor(n/3))} · ${lesson(n)[0]}</span><span class="more row">重新作答 ${icon('arrow')}</span></div><p>${lesson(n)[4]}</p></button>`).join('')||empty('tick','当前没有待复习的错题','答错的题会自动收录，重做答对后移出。','book','去做随堂练习')}</div>`}
+function review(){return `<div class="reading stack"><button class="more" onclick="go('home')">${icon('prev')}学习总览</button><h2>三科错题复盘 · 20 分钟</h2>${['计组 · 5 分钟｜中断和 DMA 分别让 CPU 少做了什么？','离散 · 10 分钟｜写下共轭公式，构造一个不正规的子群。','概统 · 5 分钟｜用一次提交记录解释为什么互换条件会改变分母。'].map((t,i)=>`<button class="box spread" style="text-align:left" onclick="go('book',${i})">${t} ${icon('next')}</button>`).join('')}<div class="row flow"><button class="ghost" onclick="go('wrong')">错题本 · ${state.wrong.length}</button><button class="light" onclick="editNote(9)">复盘笔记</button><button class="primary" onclick="finishReview()">完成复盘</button></div></div>`}
+function finishReview(){if(!day().done.includes(3))day().done.push(3);save();go('home')}
+function notes(){let list=Object.keys(state.notes).map(Number).filter(n=>subject===-1||Math.floor(n/3)===subject).sort((a,b)=>state.notes[b].time-state.notes[a].time);
+return `<div class="spread"><h2>学习笔记</h2><button class="light" onclick="editNote(${subject===-1?9:subject*3})">${icon('plus')}写笔记</button></div>${tabs()}<div class="stack">${list.map(n=>`<button class="box note" onclick="editNote(${n})"><div class="spread"><h3>${noteTitle(n)}</h3><small>${new Date(state.notes[n].time).toLocaleDateString()}</small></div><p>${esc(state.notes[n].text)}</p></button>`).join('')||empty('note','留下你的解题思路','每节课都能记笔记，复习时可在这里按科目查找。','book','打开课程目录')}</div>`}
+const noteTitle=n=>n===9?'三科复盘':label(Math.floor(n/3))+' · '+lesson(n)[0];
+function modal(title,body){popup.innerHTML=`<div class="spread"><h3>${title}</h3><button class="icon" aria-label="关闭" onclick="popup.close()">${icon('close')}</button></div>${body}`;popup.showModal()}
+function editNote(n){modal('学习笔记',`<form id="nf"><label for="where">所属章节</label><select id="where">${many(10,j=>`<option value="${j}" ${j===n?'selected':''}>${noteTitle(j)}</option>`)}</select><label for="nt">我的思路</label><textarea id="nt" placeholder="写下易错点、关键步骤或还没想通的问题…">${esc(state.notes[n]?.text||'')}</textarea><div class="spread" style="margin-top:14px"><small>仅保存在此浏览器</small><button class="primary">保存笔记</button></div></form>`);
+$('where').onchange=e=>{if($('nt').value!==(state.notes[n]?.text||'')&&!confirm('切换章节将放弃本次未保存的修改，确定切换？')){e.target.value=n;return}n=Number(e.target.value);$('nt').value=state.notes[n]?.text||''};
+$('nf').onsubmit=e=>{e.preventDefault();let txt=$('nt').value.trim();if(txt)state.notes[n]={text:txt,time:Date.now()};else if(state.notes[n]){if(!confirm('清空这条笔记？'))return;delete state.notes[n]}save();popup.close();if(page==='note')subject=-1;render();tell(persist?'笔记已更新':'存储不可用，本次修改只在当前页面有效')}}
+function profile(){modal('我的自习室',`<form id="pf"><label for="uname">我的昵称</label><input id="uname" required maxlength="12" value="${esc(state.name)}"><p style="margin:15px 0">已掌握 ${state.passed.length} / 9 节 · 累计专注 ${Object.values(state.days).reduce((a,d)=>a+d.min,0)} 分钟</p><small>昵称、进度与笔记仅保存在这台设备的当前浏览器中。清除网站数据会移除这些记录。</small><div class="row end" style="margin-top:16px"><button class="primary">保存设置</button></div></form>`);$('pf').onsubmit=e=>{e.preventDefault();state.name=$('uname').value.trim()||'LLR233';save();popup.close();render()}}
+
+
+function remain(){return state.due?Math.max(0,Math.ceil((state.due-Date.now())/1000)):state.seconds}
+function tickDisplay(){const sec=remain(),time=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.querySelectorAll('[data-clock]').forEach(x=>x.textContent=time);document.title=(state.due?time+' · ':'')+'珞珈自习室 · LLR233'}
+function timerHTML(full=false){return `${full?'':`<div class="spread"><h2 class="row">专注计时</h2><button class="more" aria-label="展开专注计时" onclick="focusDialog()">${icon('expand')}</button></div>`}<div class="tabs">${[15,25,45].map(m=>`<button class="${state.minutes===m?'selected':''}" onclick="duration(${m})">${m} 分钟</button>`).join('')}</div><div class="num" data-clock></div><small class="middle">今日已专注 ${day().min} 分钟</small><div class="row middle"><button class="primary" onclick="timerToggle()">${icon(state.due?'pause':'play')}${state.due?'暂停专注':state.seconds===state.minutes*60?'开始专注':'继续专注'}</button><button class="icon" title="重置" aria-label="重置计时" onclick="duration(state.minutes,true)">${icon('reset')}</button></div>`}
+function focusDialog(){modal('专注计时',`<div class="focusBox" id="timerpop">${timerHTML(true)}</div>`);tickDisplay()}
+function refreshTimer(){save();if($('timerbox'))$('timerbox').innerHTML=timerHTML();if($('timerpop'))$('timerpop').innerHTML=timerHTML(true);tickDisplay()}
+function duration(m,force=false){if(m===state.minutes&&!force)return;if((state.due||state.seconds!==state.minutes*60)&&!confirm('要重新开始这一轮计时吗？当前未完成的时间将不计入统计。'))return;state.minutes=m;state.due=0;state.seconds=m*60;refreshTimer()}
+function timerToggle(){if(state.due){state.seconds=remain();state.due=0}else state.due=Date.now()+state.seconds*1000;refreshTimer()}
+function tick(){
+if(nowDay!==today()){nowDay=today();if(page==='home')render()}
+if(state.due&&state.due<=Date.now()){day(new Date(state.due).toLocaleDateString('sv-SE')).min+=state.minutes;state.due=0;state.seconds=state.minutes*60;refreshTimer();if(popup.open&&$('timerpop'))popup.close();tell('专注完成！休息一下，喝口水。')}else tickDisplay()
+}
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{state=JSON.parse(e.newValue);render();if($('timerpop'))$('timerpop').innerHTML=timerHTML(true);tickDisplay()}catch{}}});
+render();tick();setInterval(tick,500);
+</script>
 </body>
 </html>
