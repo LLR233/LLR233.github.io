@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>条件概率与贝叶斯公式 · 概率论与数理统计 · 12月13日 | 珞珈自习室</title><style>:root{--c:#a75013;--p:#fff0db}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:#f5f7f4;font:16px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#243c35}a{color:var(--c);text-decoration:none}button,summary{cursor:pointer}button{font:inherit;border:0}header{background:white;border-bottom:1px solid #deebe5}header>div,main{width:min(870px,93%);margin:auto}.row,nav,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:67px}header a{font-weight:700}.act{display:flex;gap:10px;align-items:center;font-size:14px}.act a,.act button,.switch a{background:var(--p);color:var(--c);border-radius:10px;padding:6px 13px;font-weight:600;white-space:nowrap}.banner{padding:32px 38px;background:var(--p);border-radius:21px;margin-top:24px;position:relative;overflow:hidden}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4.3vw,36px);letter-spacing:-1px;margin:8px 0 13px;line-height:1.35}.banner span{font-size:14px;color:var(--c);font-weight:650}.banner p{max-width:640px;font-size:15px}.banner:after{position:absolute;content:attr(data-i);font:italic 700 130px Georgia;right:27px;top:-12px;opacity:.055;color:var(--c)}nav{position:sticky;top:0;background:#f5f7f4f7;z-index:2;justify-content:flex-start;padding:15px 2px;gap:8px}nav a{padding:6px 16px;color:#52645d;font-size:14px;font-weight:600;border-radius:22px}nav a:hover,nav a.active{background:var(--c);color:white}article,details{background:white;border-radius:20px;border:1px solid #e2eae4;padding:30px 39px;margin:0 0 18px}article>h2:first-child{margin-top:0;border:none;padding-top:0}h2{margin:33px 0 14px;padding-top:23px;border-top:1px solid #e4ebe6;font-size:23px;line-height:1.5}h3{font-size:18px;margin:24px 0 8px;line-height:1.6;color:var(--c)}p+p{margin-top:13px}strong{color:var(--c)}.scroll{overflow:auto;margin:21px 0}table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.65}td,th{padding:11px 14px;border:1px solid #e2eae4;text-align:left;min-width:63px}th{background:var(--p);color:var(--c);white-space:nowrap}pre,.formula{padding:20px;border-radius:14px;background:#183931;color:#e7f8e7;overflow:auto;font-size:15px;line-height:1.7}pre{tab-size:2}.formula{background:var(--p);color:var(--c);text-align:center;font:19px/1.6 Georgia,"Cambria Math",serif;margin:18px 0}.matrix,.frac{display:inline-block;vertical-align:middle;margin:0 6px}.matrix{border:solid currentColor;border-width:0 2px;border-radius:17%;padding:2px 12px}.frac span{display:block;padding:1px 7px}.frac span+span{border-top:1px solid currentColor}summary{color:var(--c);font-weight:700;font-size:18px}details[open] summary{margin-bottom:16px}summary:after{content:'展开';float:right;font-size:14px}details[open] summary:after{content:'收起'}.switch{justify-content:center;margin:0 0 38px;font-size:14px}.switch .here{background:var(--c);color:white}footer{text-align:center;color:#637970;font-size:13px;margin-bottom:20px}.go{color:white;display:inline-block;border-radius:12px;background:var(--c);padding:9px 18px;font-weight:600;margin-top:22px;font-size:15px}
+@media(max-width:590px){body{font-size:15px}article,details,.banner{padding:20px 18px;border-radius:15px}header>div{min-height:56px}.act{gap:5px;font-size:12px}.act a,.act button{padding:5px 8px}header a{font-size:14px}.banner:after{display:none}h2{font-size:20px}h3{font-size:17px}nav{justify-content:space-around;gap:0}nav a{font-size:13px;padding:6px 11px}td,th{padding:8px}.formula{font-size:16px;padding:14px 6px}summary{font-size:16px}.switch{gap:6px}.switch a{padding:6px 10px}}
+@media print{@page{margin:18mm 16mm}body{font-size:11pt;line-height:1.65;background:white}main{width:100%}header,nav,.switch,.go,summary:after,footer{display:none}article,.banner,details{margin:0;padding:0;border:none;background:white}h2,h3,summary{break-after:avoid}table,tr,pre,.formula,p{break-inside:avoid}h2{margin:18px 0 8px;padding:8px 0 0;font-size:16pt}h3{margin:14px 0 6px;font-size:13pt}details{break-before:page}.scroll,pre{overflow:visible}pre{color:black;background:none}td,th{min-width:0;padding:5px;white-space:normal}h1{font-size:21pt}html{scroll-behavior:auto}}</style></head>
+<body><header><div class="row"><a href="./">← 珞珈自习室</a><div class="act"><a href="2026-12-13-ps.html" download>下载讲义</a><button onclick="window.print()">打印 / PDF</button></div></div></header>
+<main><div class="banner" data-i="03"><span>概率论与数理统计　/　2026.12.13</span><h1>条件概率与贝叶斯公式</h1><p><strong>50 分钟</strong>　概念 12 分钟，例题 10 分钟，独立练习 20 分钟，订正 8 分钟。完成后，再用 5 分钟复盘。</p></div>
+<nav><a href="#lesson" class="active">知识讲解</a><a href="#practice">独立练习</a><a href="#answers">答案解析</a></nav>
+<article id="lesson"><h2>条件概率先找分母</h2>
+<p>想象你在看比赛提交记录。100 份提交中有 40 份使用 C++，50 份通过，30 份既使用 C++ 又通过。随机等概率选一份。先把所有数字还原成一张表。</p>
+<div class="scroll"><table><tr><th>语言</th><th>通过</th><th>未通过</th><th>合计</th></tr><tr><td>C++</td><td>30</td><td>10</td><td>40</td></tr><tr><td>其他</td><td>20</td><td>40</td><td>60</td></tr><tr><td>合计</td><td>50</td><td>50</td><td>100</td></tr></table></div>
+<p><strong>已知使用 C++，问通过率。</strong> 用纸挡住“其他”一行，剩下的 40 份里有 30 份通过，概率为 30/40 = 75%。</p>
+<p><strong>已知已经通过，问使用 C++ 的概率。</strong> 这次挡住“未通过”一列，分母变成 50，概率为 30/50 = 60%。</p>
+<p>记 A 为通过，B 为使用 C++。读 P(A｜B) 时先读竖线右边的 B。它告诉你现在只在 B 的范围内比较。对等可能结果可以直接数个数，一般情形用下面的概率公式。</p>
+<div class="formula">P(A | B) = <span class="frac"><span>P(A ∩ B)</span><span>P(B)</span></span>　P(B) &gt; 0</div>
+<h3>并集、独立与互斥</h3>
+<p>A∪B 表示至少一件发生。把 50 份通过和 40 份 C++ 相加时，有 30 份算了两遍。所以 P(A∪B) = P(A) + P(B) − P(A∩B) = 0.60。</p>
+<p><strong>独立</strong>表示知道 B 后 A 的概率没变。这里 75% 与原来的 50% 不同，所以不独立。通用检验是 P(A∩B) = P(A)P(B)。</p>
+<p><strong>互斥</strong>表示两件事不能同时发生，即 A∩B 为空集。这里有 30 份同时满足，当然不互斥。两个概率都大于零的互斥事件一定不独立，因为一个发生后另一个发生的概率降到了 0。</p>
+<h2>从正向计算到反向推断</h2>
+<p>某场比赛 60% 的提交来自甲队，40% 来自乙队。甲队通过率 50%，乙队通过率 20%。随机抽一份，通过的概率是多少？如果已经知道通过了，来自乙队的概率又是多少？</p>
+<h3>第一步  沿一条路径相乘</h3>
+<p>把比例换成 100 份提交。甲队有 60 份，其中 30 份通过。乙队有 40 份，其中 8 份通过。抽中“乙队且通过”的概率为 0.4 × 0.20 = 0.08。这就是乘法公式 P(B∩A) = P(B)P(A｜B)。</p>
+<h3>第二步  把所有来源相加</h3>
+<p>一份提交恰好来自一支队伍。甲、乙互斥且合起来覆盖全部提交，所以通过率为 0.6 × 0.5 + 0.4 × 0.20 = 0.38。这就是全概率公式。使用前要确认各组互不重叠、没有遗漏且条件概率有定义。</p>
+<h3>第三步  只在已通过的记录里倒推</h3>
+<p>通过的 38 份里，乙队贡献 8 份。所以已知通过，来自乙队的概率是 8/38 = 4/19，约为 21.05%。分子是既来自乙队又通过的概率，分母是所有来源通过的总概率。这就是贝叶斯公式。这个数与乙队自身的通过率 20% 回答的是两个不同的问题。</p>
+<div class="formula">P(Bⱼ | A) = <span class="frac"><span>P(Bⱼ) P(A | Bⱼ)</span><span>∑ᵢ P(Bᵢ) P(A | Bᵢ)</span></span>　P(A) &gt; 0</div><a class="go" href="#practice">开始练习 →</a></article>
+<article id="practice"><h2>闭卷练习</h2>
+<p><strong>第 1 题 · 5 分钟</strong>　P(A) = 0.6，P(B) = 0.5，P(A∩B) = 0.3。求 P(A∪B)、P(A｜B) 和 P(B｜A)，判断 A、B 是否独立、是否互斥。每个判断写一句依据。</p>
+<p><strong>第 2 题 · 6 分钟</strong>　袋里有 5 白 3 黑共 8 个球，不放回地随机依次取两个。求第二个球是白球的概率。要求按第一球颜色分情况，再想一个不用计算的解释。</p>
+<p><strong>第 3 题 · 9 分钟</strong>　甲、乙、丙三厂产量占比分别为 50%、30%、20%，次品率分别为 2%、3%、5%。随机抽一件，求它为次品的概率。若已知它是次品，来自丙厂的概率是多少？先按 1000 件产品列出各厂次品数，再列式。</p>
+<h2>订正与复盘</h2>
+<p>对照解析，把每道题的条件用圈标出。分母写错就先画表，漏分支就写出所有来源。另用 5 分钟背对讲义，自己造一个“已知通过求来源”的题，说出分子、分母各代表哪些记录。</p><a class="go" href="#answers">完成练习，核对答案 →</a></article>
+<details id="answers"><summary>参考答案与评分标准 · 20 分</summary><p><strong>满分 20 分。</strong> 对答案时先核对条件，再看数字。算对但说不出分母的含义，也值得重做。</p>
+<h2>第 1 题  两个条件的方向</h2>
+<p>并集概率为 0.6 + 0.5 − 0.3 = 0.8。交集算了两次，要减去一次。</p>
+<p>P(A｜B) = 0.3 ÷ 0.5 = 0.6。已知 B，分母取 P(B)。</p>
+<p>P(B｜A) = 0.3 ÷ 0.6 = 0.5。已知 A，分母取 P(A)。</p>
+<p>0.6 × 0.5 = 0.3，正好等于交集概率，所以独立。交集概率为 0.3，大于 0，说明两者可以同时发生，所以不互斥。三项计算与两项判断各 1 分，共 5 分。</p>
+<h2>第 2 题  第二个球的颜色</h2>
+<p><strong>第一球白</strong>的概率为 5/8。此时剩 4 白 3 黑，第二球白的条件概率为 4/7。两次都白这一条路径的概率为 20/56。</p>
+<p><strong>第一球黑</strong>的概率为 3/8。此时剩 5 白 2 黑，第二球白的条件概率为 5/7。先黑后白这一条路径的概率为 15/56。</p>
+<p>两条路径互斥且涵盖第二球为白的全部情况，所以答案为 (20 + 15)/56 = 5/8。</p>
+<p>换一个角度检验。把 8 个球随机排成一列，每个球出现在第二位的机会相同，8 个球中有 5 个白球。这个对称性不意味着两次抽取独立，已知第一次白时第二次白的概率已经变成 4/7。</p>
+<p>两个分支各 2 分，求和与对称性解释各 1 分，共 6 分。</p>
+<h2>第 3 题  从次品中找来源</h2>
+<div class="scroll"><table><tr><th>工厂</th><th>折合件数</th><th>次品率</th><th>折合次品数</th></tr><tr><td>甲</td><td>500</td><td>2%</td><td>10</td></tr><tr><td>乙</td><td>300</td><td>3%</td><td>9</td></tr><tr><td>丙</td><td>200</td><td>5%</td><td>10</td></tr><tr><td>合计</td><td>1000</td><td>2.9%</td><td>29</td></tr></table></div>
+<p>设 D 为次品，C 为来自丙厂。按三厂产量加权，P(D) = 0.5 × 0.02 + 0.3 × 0.03 + 0.2 × 0.05 = 0.029。</p>
+<p>P(C｜D) = 0.2 × 0.05 ÷ 0.029 = 10/29，约为 34.48%。已知次品后只看最后一列，所以分母是 29。若答 5%，你算的是“已知来自丙厂，求次品概率”。若答 1%，你算的是“来自丙厂且为次品”。</p>
+<p>三厂次品数各 1 分，全概率列式与结果共 3 分，贝叶斯列式、分母解释和结果各 1 分，共 9 分。</p>
+<p><strong>复测</strong>　已知是合格品，来自乙厂的概率是多少？先写出合格品总数，再核对 (300 − 9)/(1000 − 29) = 291/971。</p></details>
+<div class="switch"><a class="" href="2026-12-13-co.html">计组讲义</a><a class="" href="2026-12-13-dm.html">离散讲义</a><a class="here" href="2026-12-13-ps.html">概统讲义</a></div>
+</main><footer>珞珈自习室　/　2026 年 12 月 13 日</footer>
+<script>
+const a=document.getElementById('answers'),sections=[document.getElementById('lesson'),document.getElementById('practice'),a],tabs=[...document.querySelectorAll('nav a')];
+function sync(){const current=sections.reduce((n,s,i)=>s.getBoundingClientRect().top<130?i:n,0);tabs.forEach((el,i)=>el.classList.toggle('active',i===current))}
+document.querySelectorAll('a[href="#answers"]').forEach(el=>el.onclick=()=>{a.open=true});
+if(location.hash==='#answers')a.open=true;
+addEventListener('scroll',sync,{passive:true});sync();let was;
+addEventListener('beforeprint',()=>{was=a.open;a.open=true});addEventListener('afterprint',()=>{a.open=was});
+</script></body></html>

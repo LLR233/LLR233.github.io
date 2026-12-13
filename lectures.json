@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[null{% for item in site.static_files %}{% if item.extname == '.html' %},{{ item.name | jsonify }}{% endif %}{% endfor %}]

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从查询、中断到 DMA · 计算机组成原理 · 12月13日 | 珞珈自习室</title><style>:root{--c:#146a54;--p:#e4f3ea}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:#f5f7f4;font:16px/1.95 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#243c35}a{color:var(--c);text-decoration:none}button,summary{cursor:pointer}button{font:inherit;border:0}header{background:white;border-bottom:1px solid #deebe5}header>div,main{width:min(870px,93%);margin:auto}.row,nav,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:67px}header a{font-weight:700}.act{display:flex;gap:10px;align-items:center;font-size:14px}.act a,.act button,.switch a{background:var(--p);color:var(--c);border-radius:10px;padding:6px 13px;font-weight:600;white-space:nowrap}.banner{padding:32px 38px;background:var(--p);border-radius:21px;margin-top:24px;position:relative;overflow:hidden}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4.3vw,36px);letter-spacing:-1px;margin:8px 0 13px;line-height:1.35}.banner span{font-size:14px;color:var(--c);font-weight:650}.banner p{max-width:640px;font-size:15px}.banner:after{position:absolute;content:attr(data-i);font:italic 700 130px Georgia;right:27px;top:-12px;opacity:.055;color:var(--c)}nav{position:sticky;top:0;background:#f5f7f4f7;z-index:2;justify-content:flex-start;padding:15px 2px;gap:8px}nav a{padding:6px 16px;color:#52645d;font-size:14px;font-weight:600;border-radius:22px}nav a:hover,nav a.active{background:var(--c);color:white}article,details{background:white;border-radius:20px;border:1px solid #e2eae4;padding:30px 39px;margin:0 0 18px}article>h2:first-child{margin-top:0;border:none;padding-top:0}h2{margin:33px 0 14px;padding-top:23px;border-top:1px solid #e4ebe6;font-size:23px;line-height:1.5}h3{font-size:18px;margin:24px 0 8px;line-height:1.6;color:var(--c)}p+p{margin-top:13px}strong{color:var(--c)}.scroll{overflow:auto;margin:21px 0}table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.65}td,th{padding:11px 14px;border:1px solid #e2eae4;text-align:left;min-width:63px}th{background:var(--p);color:var(--c);white-space:nowrap}pre,.formula{padding:20px;border-radius:14px;background:#183931;color:#e7f8e7;overflow:auto;font-size:15px;line-height:1.7}pre{tab-size:2}.formula{background:var(--p);color:var(--c);text-align:center;font:19px/1.6 Georgia,"Cambria Math",serif;margin:18px 0}.matrix,.frac{display:inline-block;vertical-align:middle;margin:0 6px}.matrix{border:solid currentColor;border-width:0 2px;border-radius:17%;padding:2px 12px}.frac span{display:block;padding:1px 7px}.frac span+span{border-top:1px solid currentColor}summary{color:var(--c);font-weight:700;font-size:18px}details[open] summary{margin-bottom:16px}summary:after{content:'展开';float:right;font-size:14px}details[open] summary:after{content:'收起'}.switch{justify-content:center;margin:0 0 38px;font-size:14px}.switch .here{background:var(--c);color:white}footer{text-align:center;color:#637970;font-size:13px;margin-bottom:20px}.go{color:white;display:inline-block;border-radius:12px;background:var(--c);padding:9px 18px;font-weight:600;margin-top:22px;font-size:15px}
+@media(max-width:590px){body{font-size:15px}article,details,.banner{padding:20px 18px;border-radius:15px}header>div{min-height:56px}.act{gap:5px;font-size:12px}.act a,.act button{padding:5px 8px}header a{font-size:14px}.banner:after{display:none}h2{font-size:20px}h3{font-size:17px}nav{justify-content:space-around;gap:0}nav a{font-size:13px;padding:6px 11px}td,th{padding:8px}.formula{font-size:16px;padding:14px 6px}summary{font-size:16px}.switch{gap:6px}.switch a{padding:6px 10px}}
+@media print{@page{margin:18mm 16mm}body{font-size:11pt;line-height:1.65;background:white}main{width:100%}header,nav,.switch,.go,summary:after,footer{display:none}article,.banner,details{margin:0;padding:0;border:none;background:white}h2,h3,summary{break-after:avoid}table,tr,pre,.formula,p{break-inside:avoid}h2{margin:18px 0 8px;padding:8px 0 0;font-size:16pt}h3{margin:14px 0 6px;font-size:13pt}details{break-before:page}.scroll,pre{overflow:visible}pre{color:black;background:none}td,th{min-width:0;padding:5px;white-space:normal}h1{font-size:21pt}html{scroll-behavior:auto}}</style></head>
+<body><header><div class="row"><a href="./">← 珞珈自习室</a><div class="act"><a href="2026-12-13-co.html" download>下载讲义</a><button onclick="window.print()">打印 / PDF</button></div></div></header>
+<main><div class="banner" data-i="01"><span>计算机组成原理　/　2026.12.13</span><h1>从查询、中断到 DMA</h1><p><strong>80 分钟</strong>　理解 30 分钟，跟算 15 分钟，闭卷练习 25 分钟，订正 10 分钟。完成后，再用 5 分钟复盘。</p></div>
+<nav><a href="#lesson" class="active">知识讲解</a><a href="#practice">独立练习</a><a href="#answers">答案解析</a></nav>
+<article id="lesson"><h2>从一行代码看懂输入输出</h2>
+<p>你在写动态规划，CPU 正忙着算 dp 数组。你按下 W。CPU 怎么知道有新数据？知道以后，谁把数据放进内存？<strong>把“通知”和“搬运”分开想。</strong></p>
+<h3>先把接口想成两个小格子</h3>
+<p>按课本简化模型，键盘接口有一个状态寄存器和一个数据寄存器。前者像一面小旗，0 表示还没准备好，1 表示可以读了。后者装着按键编码。读到就绪标志 1，只能说明“有键按下”，还不知道具体是哪个键。</p>
+<p>下面是查询方式的伪代码。readReady 每次都重新读取硬件状态。</p>
+<pre><code>while (readReady() == 0) {
+    // 继续问接口
+}
+int key = readData();
+buffer[pos++] = key;</code></pre>
+<p>假设前四次读到 0，第五次读到 1。CPU 读了 5 次状态，只读了 1 次按键数据。在这段循环中，当前执行线程没机会去算下一个 dp 值。这就叫忙等。</p>
+<p>如果接口按约定始终能接收数据，例如向一个始终可写的简单输出锁存器写值，就可以省掉检查，直接写。这就是<strong>无条件传送</strong>。没有就绪保证时直接读，可能读到旧数据。</p>
+<h3>换成中断会发生什么</h3>
+<p>1. <strong>请求</strong>。接口有了按键编码，向 CPU 发出中断请求。此前 CPU 可以一直算 dp。</p>
+<p>2. <strong>响应</strong>。在课本的可屏蔽外中断模型中，CPU 通常执行完当前指令，检查是否允许响应。符合条件后保存返回位置等信息，转到对应的中断服务程序。</p>
+<p>3. <strong>服务</strong>。服务程序先保护将被改动的寄存器，再读接口，把按键编码写到内存缓冲区，按设备要求清除请求。</p>
+<p>4. <strong>返回</strong>。恢复保存的现场，执行中断返回指令，继续原来的程序。</p>
+<p>为什么要保护现场？假设寄存器里放着循环变量 i = 17，服务程序把它借去存了 87。如果不恢复，回去就可能用错数组下标。<strong>断点决定回到哪里，现场决定带着什么数据回去。</strong></p>
+<h2>数据量大时为什么用 DMA</h2>
+<p>现在把键盘换成硬盘。读取 4096 字节，每次搬 4 字节，需要搬 1024 次。即使用中断通知，只要还是 CPU 在执行搬运指令，搬运本身的工作量就还在。一次服务可以搬多个字，所以 1024 次搬运并不一定触发 1024 次中断。</p>
+<p>DMA 指直接存储器访问。CPU 先设置内存起始地址、传送方向和长度。DMA 控制器取得总线使用权，负责把数据放进内存，并更新地址和剩余计数。传完后通常用中断通知 CPU 检查结果。</p>
+<p><strong>考题说“最后发生一次中断”，先别选中断方式。</strong> 找到题干中执行大批量数据搬运的主体，才能区分程序中断传送和 DMA 传送。</p>
+<h3>总线怎么分给两个人用</h3>
+<p>总线是传递地址、数据和控制信号的公共通路。假设 CPU 和 DMA 访问同一块主存要走同一条总线，同一时刻只能有一方使用。CPU 想读 dp 数组，DMA 也想写入数据，谁先走？</p>
+<div class="scroll"><table><tr><th>课件名称</th><th>总线怎么分</th><th>题目里的线索</th></tr><tr><td>CPU 暂停</td><td>DMA 连续占用总线传一块，再交还</td><td>CPU 较长时间不能访问主存</td></tr><tr><td>周期挪用</td><td>有请求时借一个总线周期，传一个字就还</td><td>有冲突时按课本模型让 DMA 先走</td></tr><tr><td>交替访问</td><td>预先分配时隙，双方轮流使用</td><td>不用临时争用，主存速度要足够快</td></tr></table></div>
+<h3>跟算一道题</h3>
+<p>假设一个总线周期为 100 ns，每周期传 4 字节。DMA 要传 16 字节，忽略其他开销。CPU 原本只打算在第 2、5 个周期访存。DMA 在第 1、2、4、6 个周期各用一次总线，冲突时 CPU 顺延到下个空闲周期。</p>
+<div class="scroll"><table><tr><th>周期</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>总线实际使用者</td><td>DMA</td><td>DMA</td><td>CPU</td><td>DMA</td><td>CPU</td><td>DMA</td></tr><tr><td>CPU 情况</td><td>无请求</td><td>等待</td><td>补第 2 周期的请求</td><td>无请求</td><td>如期访存</td><td>无请求</td></tr></table></div>
+<p>DMA 一共用了 4 个周期，即 400 ns。CPU 只有第 2 个周期撞上 DMA，延误 100 ns。<strong>DMA 占用时间和 CPU 因冲突而等待的时间可能不同。</strong></p><a class="go" href="#practice">开始练习 →</a></article>
+<article id="practice"><h2>合上讲义独立练习</h2>
+<p><strong>第 1 题 · 4 分钟</strong>　某接口连续返回状态 0、0、1，随后 CPU 读出 87。它读了几次状态、几次数据？这是什么方式？为什么不能把 1 当成按键编码？</p>
+<p><strong>第 2 题 · 6 分钟</strong>　按键发生时 CPU 正算 dp[i]。从请求到返回写出四个阶段。只保留返回地址，忘了恢复保存 i 的寄存器，可能造成什么后果？</p>
+<p><strong>第 3 题 · 7 分钟</strong>　硬盘向内存读入 1 GiB。CPU 只设置地址、方向和长度，随后控制器完成传送，最后发出中断。判断传送方式并说明理由。若改为每次中断都由 CPU 执行读写指令搬完一批，答案如何变化？</p>
+<p><strong>第 4 题 · 8 分钟</strong>　一个周期 80 ns，每周期传 4 字节。DMA 在第 1、3、5、7 个周期各按需传一个字，传完立即归还。CPU 原计划在第 1、4、7 个周期访存，发生冲突就推迟一个周期，其余计划不变。判断共享方式，写出 CPU 实际访存周期、DMA 数据量和 CPU 总等待时间。若改成固定奇偶时隙，会叫什么？</p>
+<h2>订正与复盘</h2>
+<p>用 10 分钟对照答案，重画错题的时序。最后另用 5 分钟，合上资料说清“中断解决了什么，DMA 又解决了什么”。如果还说不清，回到第一段代码，指出哪几行是等待、哪几行是搬运。</p><a class="go" href="#answers">完成练习，核对答案 →</a></article>
+<details id="answers"><summary>参考答案与评分标准 · 20 分</summary><p><strong>先对照自己的推理。</strong> 每题 5 分，共 20 分。答错时先找出混淆的是状态、数据、通知还是传送。</p>
+<h2>第 1 题  查询</h2>
+<p>读状态 3 次，读数据 1 次。0、0、1 是接口的状态，最后的 1 表示可以读了。87 才是这次实际读到的数据。CPU 反复主动检查就绪标志，属于程序查询。</p>
+<p>计分时，两项次数各 1 分，方式 1 分，能分别说明 1 和 87 的含义得 2 分。</p>
+<h2>第 2 题  中断</h2>
+<p>接口发出请求。CPU 在允许响应时保存断点等必要信息并转入服务程序。服务程序保护要用的寄存器、读取数据并处理请求。完成后恢复现场，执行中断返回。</p>
+<p>四个阶段各 1 分。最后 1 分看你能否解释后果。返回地址正确，CPU 确实能接着执行，但若 i 从 17 变成 87，下一次取数就可能访问错误的元素。程序回到了原来的位置，计算状态却变了。</p>
+<h2>第 3 题  判断搬运主体</h2>
+<p>第一种是 DMA。CPU 完成预处理，控制器直接组织设备与主存之间的传送。最后的中断只报告完成，CPU 再做后处理。第二种是程序中断方式，CPU 在服务程序中执行搬运指令。</p>
+<p>两次判断各 1 分，两次搬运主体各 1 分，说明完成中断的作用 1 分。</p>
+<h2>第 4 题  画出真正冲突的周期</h2>
+<p>按需借一个周期，传一个字立即归还，属于周期挪用。即使这几次恰好落在奇数周期，也要看分配规则。</p>
+<div class="scroll"><table><tr><th>CPU 原计划</th><th>DMA 用总线吗</th><th>实际访存</th><th>等待</th></tr><tr><td>第 1 周期</td><td>是</td><td>第 2 周期</td><td>80 ns</td></tr><tr><td>第 4 周期</td><td>否</td><td>第 4 周期</td><td>0 ns</td></tr><tr><td>第 7 周期</td><td>是</td><td>第 8 周期</td><td>80 ns</td></tr></table></div>
+<p>DMA 传了 4 × 4 = 16 字节，占用 320 ns。只有两次冲突，CPU 共等 160 ns。如果事先固定按奇偶时隙轮流使用，就是交替访问。</p>
+<p>方式、实际访存周期、传送量、等待时间和改动后的方式各 1 分。</p>
+<h2>明天先复测</h2>
+<p>若 CPU 只在第 2、4、6 周期访存，而 DMA 仍在第 1、3、5、7 周期传送，CPU 会等多久？先画表再答。检查时看两组周期有无交集。</p>
+<p><strong>复测核对</strong>　没有重合的访存周期，按题目忽略其他开销的模型，CPU 等待 0 ns。</p></details>
+<div class="switch"><a class="here" href="2026-12-13-co.html">计组讲义</a><a class="" href="2026-12-13-dm.html">离散讲义</a><a class="" href="2026-12-13-ps.html">概统讲义</a></div>
+</main><footer>珞珈自习室　/　2026 年 12 月 13 日</footer>
+<script>
+const a=document.getElementById('answers'),sections=[document.getElementById('lesson'),document.getElementById('practice'),a],tabs=[...document.querySelectorAll('nav a')];
+function sync(){const current=sections.reduce((n,s,i)=>s.getBoundingClientRect().top<130?i:n,0);tabs.forEach((el,i)=>el.classList.toggle('active',i===current))}
+document.querySelectorAll('a[href="#answers"]').forEach(el=>el.onclick=()=>{a.open=true});
+if(location.hash==='#answers')a.open=true;
+addEventListener('scroll',sync,{passive:true});sync();let was;
+addEventListener('beforeprint',()=>{was=a.open;a.open=true});addEventListener('afterprint',()=>{a.open=was});
+</script></body></html>
